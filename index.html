@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutwik Sai Kanderi — Infrastructure & Full-Stack Engineer</title>
+<meta name="description" content="Cloud/DevOps engineer. Terraform, AWS, Kubernetes, Spring Boot, React. I build systems that stay up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0C0E;--panel:#10151A;--panel2:#141B21;
+  --line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.1);
+  --green:#34D399;--green-dim:rgba(52,211,153,.1);--green-border:rgba(52,211,153,.25);
+  --amber:#FBBF24;--amber-dim:rgba(251,191,36,.08);
+  --ink:#E8EEF2;--muted:#8A97A3;--faint:#4E5A66;
+  --f-d:'Unbounded',sans-serif;--f-b:'Inter Tight',sans-serif;--f-m:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.7;padding-bottom:38px;overflow-x:hidden}
+::selection{background:var(--green);color:#06251A}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+
+/* ══ BOOT OVERLAY ══ */
+#boot{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot-term{width:min(620px,90vw);font-family:var(--f-m);font-size:13px;line-height:1.9}
+.boot-bar{display:flex;gap:6px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0}
+.boot-bar i{width:10px;height:10px;border-radius:50%;background:var(--faint);opacity:.5}
+.boot-bar i:first-child{background:#F87171;opacity:.8}
+.boot-bar i:nth-child(2){background:var(--amber);opacity:.8}
+.boot-bar i:nth-child(3){background:var(--green);opacity:.8}
+.boot-body{background:var(--panel);border:1px solid var(--line);border-radius:0 0 10px 10px;padding:1.25rem 1.5rem;min-height:280px}
+.boot-line{color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.boot-line .g{color:var(--green)}
+.boot-line .a{color:var(--amber)}
+.boot-line .w{color:var(--ink)}
+#boot-skip{margin-top:1rem;text-align:center;font-family:var(--f-m);font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.25rem,4vw,3rem);border-bottom:1px solid transparent;transition:.35s}
+nav.sc{background:rgba(10,12,14,.85);backdrop-filter:blur(14px);border-color:var(--line)}
+.logo{font-family:var(--f-m);font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo b{color:var(--green);font-weight:500}
+.nav-r{display:flex;align-items:center;gap:1.75rem}
+.nav-l{display:flex;gap:1.75rem;list-style:none}
+.nav-l a{font-family:var(--f-m);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-l a:hover{color:var(--green)}
+.kbd-hint{font-family:var(--f-m);font-size:10px;color:var(--faint);border:1px solid var(--line2);border-radius:5px;padding:4px 9px;cursor:pointer;background:none;letter-spacing:.05em;transition:color .2s,border-color .2s}
+.kbd-hint:hover{color:var(--green);border-color:var(--green-border)}
+
+/* ══ HERO ══ */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:6rem clamp(1.25rem,4vw,3rem) 3rem;position:relative;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:center}
+#hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,transparent 30%,var(--bg) 85%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;width:100%}
+.status-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--green-dim);border:1px solid var(--green-border);border-radius:20px;padding:6px 14px;margin-bottom:2rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+h1{font-family:var(--f-d);font-weight:800;font-size:clamp(2.2rem,7.5vw,5.4rem);line-height:1.02;letter-spacing:-.02em;color:#fff;margin-bottom:1.25rem}
+h1 .thin{font-weight:400;color:var(--muted)}
+.role-line{font-family:var(--f-m);font-size:clamp(12px,1.6vw,14px);color:var(--muted);margin-bottom:2.25rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.role-line .sep{color:var(--faint)}
+.role-line .hl{color:var(--green)}
+.hero-p{max-width:600px;font-size:clamp(15px,1.9vw,17.5px);font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:2.75rem}
+.hero-p strong{color:var(--ink);font-weight:500}
+.cta-row{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-m);font-size:12px;letter-spacing:.05em;padding:13px 26px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.2s;border:1px solid transparent}
+.btn-g{background:var(--green);color:#06251A;font-weight:500}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(52,211,153,.25)}
+.btn-o{border-color:var(--line2);color:var(--muted)}
+.btn-o:hover{border-color:var(--green-border);color:var(--green)}
+
+/* ══ DASH ══ */
+#dash{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.dash-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.dpanel{padding:1.75rem clamp(1rem,2.5vw,2rem);position:relative}
+.dpanel+.dpanel{border-left:1px solid var(--line)}
+.dlabel{font-family:var(--f-m);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:.6rem}
+.dval{font-family:var(--f-d);font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:600;color:#fff;line-height:1;margin-bottom:.75rem}
+.dval em{font-style:normal;color:var(--green)}
+.spark{width:100%;height:30px;display:block}
+.spark polyline{fill:none;stroke:var(--green);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.spark .fill{fill:url(#sg);stroke:none;opacity:.25}
+
+/* ══ SECTIONS ══ */
+section.blk{padding:clamp(4.5rem,9vw,7.5rem) clamp(1.25rem,4vw,3rem)}
+.blk-in{max-width:1080px;margin:0 auto}
+.eyebrow{font-family:var(--f-m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:1.25rem;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--green)}
+h2{font-family:var(--f-d);font-size:clamp(1.6rem,4vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff;margin-bottom:3rem}
+h2 .thin{font-weight:400;color:var(--muted)}
+
+/* ══ RELEASES ══ */
+.rel{display:grid;grid-template-columns:150px 1fr;gap:0 clamp(1.5rem,4vw,3.5rem);padding:2.75rem 0;border-bottom:1px solid var(--line);position:relative}
+.rel:last-child{border-bottom:none}
+.rel-v{font-family:var(--f-m)}
+.vtag{display:inline-block;font-size:12px;font-weight:500;color:var(--green);background:var(--green-dim);border:1px solid var(--green-border);border-radius:6px;padding:4px 11px;margin-bottom:.75rem}
+.rel-date{font-size:11px;color:var(--faint);line-height:1.7}
+.rel-live{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-top:.6rem}
+.rel-live .dot{width:6px;height:6px}
+.rel-co{font-family:var(--f-d);font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:3px}
+.rel-role{font-family:var(--f-m);font-size:11.5px;color:var(--muted);margin-bottom:1.1rem;letter-spacing:.03em}
+.rel-role b{color:var(--amber);font-weight:500}
+.rel ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rel li{font-size:14.5px;font-weight:300;color:var(--muted);padding-left:1.4rem;position:relative;line-height:1.7}
+.rel li::before{content:'▸';position:absolute;left:0;top:1px;color:var(--green);font-size:11px}
+.rel li strong{color:var(--ink);font-weight:500}
+
+/* ══ SERVICES ══ */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.svc{background:var(--bg);padding:1.75rem;transition:background .25s}
+.svc:hover{background:var(--panel)}
+.svc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.svc-name{font-family:var(--f-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.svc-status{display:flex;align-items:center;gap:6px;font-family:var(--f-m);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+.svc-status .dot{width:6px;height:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:var(--f-m);font-size:11px;padding:4px 10px;border-radius:5px;background:rgba(255,255,255,.03);border:1px solid var(--line2);color:var(--muted);transition:.2s}
+.pill:hover{border-color:var(--green-border);color:var(--green)}
+
+/* ══ DEPLOYS ══ */
+.dep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.dep{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.9rem;position:relative;transition:.3s;overflow:hidden}
+.dep::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),transparent 70%);opacity:0;transition:.3s}
+.dep:hover{border-color:var(--green-border);transform:translateY(-4px)}
+.dep:hover::before{opacity:1}
+.dep-meta{font-family:var(--f-m);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:.9rem;display:flex;justify-content:space-between}
+.dep-meta .ok{color:var(--green)}
+.dep-name{font-family:var(--f-d);font-size:1.02rem;font-weight:600;color:#fff;margin-bottom:.6rem;line-height:1.3}
+.dep-desc{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:1.4rem}
+.dep-desc strong{color:var(--ink);font-weight:500}
+
+/* ══ CONTACT ══ */
+#contact .term{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:720px;margin:0 auto}
+.term-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--faint);opacity:.4}
+.term-bar span{font-family:var(--f-m);font-size:10.5px;color:var(--faint);margin-left:8px;letter-spacing:.05em}
+.term-body{padding:2rem clamp(1.25rem,4vw,2.5rem) 2.5rem;font-family:var(--f-m);font-size:13.5px;line-height:2.1}
+.term-body .p{color:var(--green)}
+.term-body .c{color:var(--muted)}
+.term-body .o{color:var(--ink)}
+.term-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.tlink{font-family:var(--f-m);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line2);border-radius:8px;padding:10px 18px;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.tlink:hover{color:var(--green);border-color:var(--green-border);background:var(--green-dim)}
+.tlink svg{width:14px;height:14px}
+
+/* ══ STATUS BAR ══ */
+#sbar{position:fixed;bottom:0;left:0;right:0;z-index:99;height:38px;background:rgba(10,12,14,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1rem,3vw,2rem);font-family:var(--f-m);font-size:10.5px;letter-spacing:.05em;color:var(--faint)}
+.sb-l,.sb-r{display:flex;align-items:center;gap:1.5rem}
+.sb-item{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.sb-item .dot{width:6px;height:6px}
+.sb-item b{color:var(--green);font-weight:500}
+.sb-item .amber{color:var(--amber)}
+#uptime{color:var(--ink)}
+@media(max-width:640px){.sb-hide{display:none}}
+
+/* ══ PALETTE ══ */
+#pal{position:fixed;inset:0;z-index:500;background:rgba(5,7,9,.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:14vh 1rem 0}
+#pal.open{display:flex}
+.pal-box{width:min(560px,100%);background:var(--panel2);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#pal-in{width:100%;background:none;border:none;border-bottom:1px solid var(--line);padding:1.1rem 1.4rem;font-family:var(--f-m);font-size:14px;color:var(--ink);outline:none}
+#pal-in::placeholder{color:var(--faint)}
+#pal-list{list-style:none;max-height:320px;overflow-y:auto;padding:.5rem}
+#pal-list li{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;border-radius:8px;cursor:pointer;font-family:var(--f-m);font-size:13px;color:var(--muted)}
+#pal-list li.sel,#pal-list li:hover{background:var(--green-dim);color:var(--green)}
+#pal-list li .k{font-size:10px;color:var(--faint);border:1px solid var(--line2);border-radius:4px;padding:2px 7px}
+.pal-hint{padding:.7rem 1.4rem;border-top:1px solid var(--line);font-family:var(--f-m);font-size:10px;color:var(--faint);letter-spacing:.06em}
+
+/* ══ REVEAL ══ */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+footer{padding:2.5rem clamp(1.25rem,4vw,3rem);text-align:center;font-family:var(--f-m);font-size:11px;color:var(--faint);letter-spacing:.06em;border-top:1px solid var(--line)}
+footer b{color:var(--green);font-weight:500}
+
+@media(max-width:700px){
+  .rel{grid-template-columns:1fr}
+  .rel-v{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+  .vtag{margin-bottom:0}
+  .dash-in{grid-template-columns:1fr 1fr}
+  .dpanel:nth-child(3){border-left:none;border-top:1px solid var(--line)}
+  .dpanel:nth-child(4){border-top:1px solid var(--line)}
+  .nav-l{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  #boot{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="boot" role="status" aria-label="Loading portfolio">
+  <div>
+    <div class="boot-term">
+      <div class="boot-bar"><i></i><i></i><i></i></div>
+      <div class="boot-body" id="boot-out"></div>
+    </div>
+    <div id="boot-skip">Press any key to skip</div>
+  </div>
+</div>
+
+<nav id="nav">
+  <a class="logo" href="#hero"><b>~/</b>rutwik</a>
+  <div class="nav-r">
+    <ul class="nav-l">
+      <li><a href="#releases">Releases</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#deploys">Deployments</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="kbd-hint" id="pal-btn" aria-label="Open command palette">Ctrl K</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-in">
+    <div class="status-pill"><span class="dot"></span>All systems operational · Open to work</div>
+    <h1>Rutwik<br><span class="thin">Sai Kanderi</span></h1>
+    <div class="role-line">
+      <span class="hl">infrastructure</span><span class="sep">/</span>
+      <span>devops</span><span class="sep">/</span>
+      <span>sre</span><span class="sep">/</span>
+      <span>full-stack</span>
+    </div>
+    <p class="hero-p">
+      I build <strong>cloud infrastructure that stays up</strong> and the products that run on it.
+      Terraform pipelines that provision <strong>16+ AWS services in 5 minutes</strong>. AI systems serving
+      <strong>6,500+ users</strong>. Data platforms processing <strong>20,000+ companies</strong>. End to end, design to production.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-g" href="mailto:rutwiksaikanderi@gmail.com">$ open connection</a>
+      <a class="btn btn-o" href="https://linkedin.com/in/rutwik-sai-kanderi" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-o" href="https://github.com/Rutwiksai" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<div id="dash">
+  <div class="dash-in">
+    <svg width="0" height="0"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="transparent"/></linearGradient></defs></svg>
+    <div class="dpanel rv">
+      <div class="dlabel">Monthly active users</div>
+      <div class="dval"><span data-count="3500">0</span><em>+</em></div>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polygon class="fill" points="0,28 12,25 25,24 38,20 50,17 62,13 75,10 88,6 100,3 100,30 0,30"/><polyline points="0,28 12,25 25,24 38,20 50,17 62,13 75,10 88,6 100,3"/></svg>
+    </div>
+    <div class="dpanel rv">
+      <div class="dlabel">Engagement lift</div>
+      <div class="dval"><span data-count="42">0</span><em>%</em></div>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polygon class="fill" points="0,26 15,24 28,25 42,19 55,16 68,14 80,9 92,7 100,4 100,30 0,30"/><polyline points="0,26 15,24 28,25 42,19 55,16 68,14 80,9 92,7 100,4"/></svg>
+    </div>
+    <div class="dpanel rv">
+      <div class="dlabel">Infra setup time</div>
+      <div class="dval"><span data-count="5">0</span><em> min</em></div>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polygon class="fill" points="0,3 14,5 27,9 40,12 53,17 66,21 79,24 90,26 100,27 100,30 0,30"/><polyline points="0,3 14,5 27,9 40,12 53,17 66,21 79,24 90,26 100,27"/></svg>
+    </div>
+    <div class="dpanel rv">
+      <div class="dlabel">MTTR reduction</div>
+      <div class="dval"><span data-count="35">0</span><em>%</em></div>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polygon class="fill" points="0,6 13,8 26,7 39,12 52,15 65,18 78,22 90,25 100,26 100,30 0,30"/><polyline points="0,6 13,8 26,7 39,12 52,15 65,18 78,22 90,25 100,26"/></svg>
+    </div>
+  </div>
+</div>
+
+<section class="blk" id="releases">
+  <div class="blk-in">
+    <div class="eyebrow rv">release history</div>
+    <h2 class="rv">Shipped <span class="thin">to production</span></h2>
+
+    <div class="rel rv">
+      <div class="rel-v">
+        <span class="vtag">v4.0</span>
+        <div class="rel-date">Jun 2026 → present</div>
+        <div class="rel-live"><span class="dot"></span>Live</div>
+      </div>
+      <div>
+        <div class="rel-co">Static IQ Corp</div>
+        <div class="rel-role">Software Developer · <b>Remote</b></div>
+        <ul>
+          <li>Engineered a large-scale automation platform (Spring Boot, Java, Python, Bash) scraping and processing data from <strong>20,000+ companies</strong> — designed from scratch through production.</li>
+          <li>Build and own CI/CD pipelines and automation tooling; independently diagnose and resolve infrastructure issues.</li>
+          <li>Author SQL Server stored procedures and schema change scripts, preventing data integrity issues before they reach production.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rel rv">
+      <div class="rel-v">
+        <span class="vtag">v3.0</span>
+        <div class="rel-date">Jul 2025 → Jun 2026</div>
+      </div>
+      <div>
+        <div class="rel-co">EfinityMinds</div>
+        <div class="rel-role">Software Developer · <b>Pittsburgh, PA</b></div>
+        <ul>
+          <li>Ran a <strong>16+ service AWS production environment</strong> — IAM, EC2, ECS/EKS, RDS, Secrets Manager — with Docker, Kubernetes, and Terraform.</li>
+          <li>Shipped Terraform + GitHub Actions CI/CD with OIDC auth, cutting infra setup from 4+ hours to <strong>5 minutes</strong> and saving 8 hrs/sprint.</li>
+          <li>Architected an AI candidate assessment system (LangChain + OpenAI) that cut application processing <strong>50%</strong> for 6,500+ users.</li>
+          <li>Built a one-click deploy tool (Python + Terraform) across a 4-repo architecture — onboarding: <strong>3 hrs → 15 min</strong>.</li>
+          <li>Cut MTTR <strong>35%</strong> through structured root cause analysis; monitored SLOs with Grafana + CloudWatch.</li>
+          <li>Scaled an internship marketplace (React/TypeScript + Spring Boot) to <strong>3,500+ MAU across 50+ schools</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rel rv">
+      <div class="rel-v">
+        <span class="vtag">v2.0</span>
+        <div class="rel-date">Jun 2024 → Apr 2025</div>
+      </div>
+      <div>
+        <div class="rel-co">George Washington University</div>
+        <div class="rel-role">Student Assistant · <b>Washington, DC</b></div>
+        <ul>
+          <li>Built Python/Bash/SQL cron validators processing <strong>7,500+ records per run</strong>, eliminating 5 hrs/week of manual work.</li>
+          <li>Automated overdue tracking: item-status turnaround cut from one week to <strong>same-day</strong> across 200+ items/month.</li>
+          <li>Maintained the library site for <strong>10,000+ monthly visitors</strong>, reducing content errors 20%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rel rv">
+      <div class="rel-v">
+        <span class="vtag">v1.0</span>
+        <div class="rel-date">Dec 2022 → May 2023</div>
+      </div>
+      <div>
+        <div class="rel-co">CodeFacts</div>
+        <div class="rel-role">Frontend Developer · <b>Hyderabad, IN</b></div>
+        <ul>
+          <li>Built <strong>14+ React.js applications</strong> serving 80,000+ users; cut page load 20%, post-release defects 30%.</li>
+          <li>Resolved SQL injection vulnerabilities and insecure API endpoints in production code.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="services" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="blk-in">
+    <div class="eyebrow rv">service catalog</div>
+    <h2 class="rv">30+ services, <span class="thin">all healthy</span></h2>
+    <div class="svc-grid rv">
+      <div class="svc">
+        <div class="svc-head"><span class="svc-name">cloud/</span><span class="svc-status"><span class="dot"></span>Operational</span></div>
+        <div class="pills"><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">EC2</span><span class="pill">ECS/EKS</span><span class="pill">Lambda</span><span class="pill">RDS</span><span class="pill">Route 53</span><span class="pill">IAM</span><span class="pill">API Gateway</span><span class="pill">Secrets Manager</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-head"><span class="svc-name">iac/</span><span class="svc-status"><span class="dot"></span>Operational</span></div>
+        <div class="pills"><span class="pill">Terraform</span><span class="pill">Ansible</span><span class="pill">GitHub Actions</span><span class="pill">Jenkins</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">OIDC</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-head"><span class="svc-name">lang/</span><span class="svc-status"><span class="dot"></span>Operational</span></div>
+        <div class="pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">TypeScript</span><span class="pill">React</span><span class="pill">SQL / T-SQL</span><span class="pill">Bash</span><span class="pill">PowerShell</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-head"><span class="svc-name">observability/</span><span class="svc-status"><span class="dot"></span>Operational</span></div>
+        <div class="pills"><span class="pill">Grafana</span><span class="pill">Prometheus</span><span class="pill">CloudWatch</span><span class="pill">RCA</span><span class="pill">On-call</span><span class="pill">Postmortems</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-head"><span class="svc-name">ai/</span><span class="svc-status"><span class="dot"></span>Operational</span></div>
+        <div class="pills"><span class="pill">LangChain</span><span class="pill">OpenAI APIs</span><span class="pill">REST design</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-head"><span class="svc-name">network/</span><span class="svc-status"><span class="dot"></span>Operational</span></div>
+        <div class="pills"><span class="pill">TCP/IP</span><span class="pill">DNS</span><span class="pill">VPC</span><span class="pill">Load balancing</span><span class="pill">Security groups</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="deploys">
+  <div class="blk-in">
+    <div class="eyebrow rv">deployments</div>
+    <h2 class="rv">Zero-incident <span class="thin">launches</span></h2>
+    <div class="dep-grid">
+      <div class="dep rv">
+        <div class="dep-meta"><span>deploy #001</span><span class="ok">✓ 99.5% SLA</span></div>
+        <div class="dep-name">Multi-Region Fault-Tolerant System</div>
+        <div class="dep-desc">Two AWS regions, full IaC — Lambda, ECS, API Gateway, DynamoDB. Automatic failover validated via Route 53 health checks. Prometheus + Grafana + CloudWatch observability across the stack.</div>
+        <div class="pills"><span class="pill">Lambda</span><span class="pill">ECS</span><span class="pill">Route 53</span><span class="pill">DynamoDB</span><span class="pill">Grafana</span></div>
+      </div>
+      <div class="dep rv">
+        <div class="dep-meta"><span>deploy #002</span><span class="ok">✓ −50% processing</span></div>
+        <div class="dep-name">AI Candidate Assessment System</div>
+        <div class="dep-desc">Replaced a 10-step manual review with a LangChain + OpenAI pipeline serving <strong>6,500+ live users</strong> on a production internship marketplace.</div>
+        <div class="pills"><span class="pill">LangChain</span><span class="pill">OpenAI</span><span class="pill">Spring Boot</span><span class="pill">React</span></div>
+      </div>
+      <div class="dep rv">
+        <div class="dep-meta"><span>deploy #003</span><span class="ok">✓ 3h → 15min</span></div>
+        <div class="dep-name">One-Click Infra Deploy Tool</div>
+        <div class="dep-desc">Python + Terraform orchestration across a 4-repo architecture. GitHub Actions with OIDC — zero long-lived credentials anywhere in the pipeline.</div>
+        <div class="pills"><span class="pill">Terraform</span><span class="pill">Python</span><span class="pill">GH Actions</span><span class="pill">OIDC</span></div>
+      </div>
+      <div class="dep rv">
+        <div class="dep-meta"><span>deploy #004</span><span class="ok">✓ 20k companies</span></div>
+        <div class="dep-name">Large-Scale Data Pipeline</div>
+        <div class="dep-desc">Automation platform scraping and processing data from <strong>20,000+ companies</strong> — Spring Boot, Java, Python, Bash. Designed and shipped end to end at Static IQ.</div>
+        <div class="pills"><span class="pill">Spring Boot</span><span class="pill">Python</span><span class="pill">SQL Server</span><span class="pill">CI/CD</span></div>
+      </div>
+      <div class="dep rv">
+        <div class="dep-meta"><span>deploy #005</span><span class="ok">✓ 3,500+ MAU</span></div>
+        <div class="dep-name">Internship Marketplace</div>
+        <div class="dep-desc">Full-stack platform — React/TypeScript + Spring Boot — onboarding <strong>50+ schools</strong>. 30+ REST APIs behind a 42% engagement lift.</div>
+        <div class="pills"><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">Spring Boot</span><span class="pill">AWS</span></div>
+      </div>
+      <div class="dep rv">
+        <div class="dep-meta"><span>deploy #006</span><span class="ok">✓ 5 hrs/wk saved</span></div>
+        <div class="dep-name">Library Automation System</div>
+        <div class="dep-desc">Cron-scheduled Python/SQL validators processing <strong>7,500+ records per run</strong>. Item-status turnaround: one week → same-day.</div>
+        <div class="pills"><span class="pill">Python</span><span class="pill">Bash</span><span class="pill">SQL</span><span class="pill">Cron</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="contact">
+  <div class="blk-in">
+    <div class="eyebrow rv" style="justify-content:center">open a connection</div>
+    <h2 class="rv" style="text-align:center">Let's ship <span class="thin">something together</span></h2>
+    <div class="term rv">
+      <div class="term-bar"><i></i><i></i><i></i><span>rutwik@portfolio: ~/contact</span></div>
+      <div class="term-body">
+        <div><span class="p">$</span> <span class="o">whoami</span></div>
+        <div class="c">M.S. Computer Science, George Washington University · AWS SAA in progress</div>
+        <div class="c">Bryn Mawr, PA · open to relocation · open to cloud/DevOps/SRE/full-stack roles</div>
+        <div style="margin-top:1rem"><span class="p">$</span> <span class="o">contact --all</span></div>
+        <div class="term-links">
+          <a class="tlink" href="mailto:rutwiksaikanderi@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</a>
+          <a class="tlink" href="https://linkedin.com/in/rutwik-sai-kanderi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+          <a class="tlink" href="https://github.com/Rutwiksai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+          <a class="tlink" href="tel:6103408091"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.56-.56a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><b>~/rutwik</b> · Rutwik Sai Kanderi · designed & engineered like infrastructure</footer>
+
+<div id="sbar" aria-hidden="true">
+  <div class="sb-l">
+    <span class="sb-item"><span class="dot"></span><b>OPERATIONAL</b></span>
+    <span class="sb-item sb-hide">uptime <span id="uptime">—</span></span>
+  </div>
+  <div class="sb-r">
+    <span class="sb-item sb-hide"><span class="amber">⬢</span> Bryn Mawr, PA</span>
+    <span class="sb-item"><span id="clock">—</span></span>
+    <span class="sb-item"><b>OPEN TO WORK</b></span>
+  </div>
+</div>
+
+<div id="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal-box">
+    <input id="pal-in" type="text" placeholder="Type a command… (email, releases, github…)" autocomplete="off">
+    <ul id="pal-list"></ul>
+    <div class="pal-hint">↑↓ navigate · Enter run · Esc close</div>
+  </div>
+</div>
+
+<script>
+(function(){
+// ── Boot sequence ──
+var boot=document.getElementById('boot'),out=document.getElementById('boot-out');
+var lines=[
+  ['$ terraform apply -auto-approve','w'],
+  ['Initializing modules...','c'],
+  ['aws_engineer.rutwik: Creating...','c'],
+  ['aws_engineer.rutwik: Creation complete after 0.4s [id=rsk-2026]','g'],
+  ['module.experience: 4 releases deployed ✓','g'],
+  ['module.skills: 30+ services healthy ✓','g'],
+  ['module.projects: 6 artifacts published ✓','g'],
+  ['Apply complete! Resources: 1 added, 0 changed, 0 destroyed.','a'],
+  ['Launching portfolio...','w']
+];
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var seen=sessionStorage.getItem('booted');
+function endBoot(){boot.classList.add('done');sessionStorage.setItem('booted','1')}
+if(reduced||seen){boot.style.display='none'}
+else{
+  var i=0;
+  function next(){
+    if(i>=lines.length){setTimeout(endBoot,450);return}
+    var d=document.createElement('div');d.className='boot-line';
+    d.innerHTML='<span class="'+lines[i][1]+'">'+lines[i][0]+'</span>';
+    out.appendChild(d);i++;
+    setTimeout(next,i===1?420:230);
+  }
+  setTimeout(next,300);
+  window.addEventListener('keydown',endBoot,{once:true});
+  boot.addEventListener('click',endBoot,{once:true});
+}
+
+// ── Nav scroll ──
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('sc',scrollY>30)},{passive:true});
+
+// ── Reveal ──
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+// ── Counters ──
+function count(el){
+  var t=+el.getAttribute('data-count'),s=null;
+  function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*t).toLocaleString();
+    if(p<1)requestAnimationFrame(step);else el.textContent=t.toLocaleString()}
+  requestAnimationFrame(step);
+}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}})},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+
+// ── Uptime + clock ──
+var start=new Date('2022-12-01T00:00:00');
+function pad(n){return n<10?'0'+n:n}
+function tick(){
+  var now=new Date(),d=Math.floor((now-start)/1000);
+  var yrs=Math.floor(d/31536000),rem=d%31536000,days=Math.floor(rem/86400),h=Math.floor(rem%86400/3600),m=Math.floor(rem%3600/60),s=rem%60;
+  var u=document.getElementById('uptime');
+  if(u)u.textContent=yrs+'y '+days+'d '+pad(h)+':'+pad(m)+':'+pad(s);
+  var c=document.getElementById('clock');
+  if(c)c.textContent=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})+' ET';
+}
+tick();setInterval(tick,1000);
+
+// ── Command palette ──
+var pal=document.getElementById('pal'),pin=document.getElementById('pal-in'),plist=document.getElementById('pal-list');
+var cmds=[
+  {n:'Email Rutwik',k:'↵',f:function(){location.href='mailto:rutwiksaikanderi@gmail.com'}},
+  {n:'Open LinkedIn',k:'↗',f:function(){window.open('https://linkedin.com/in/rutwik-sai-kanderi')}},
+  {n:'Open GitHub',k:'↗',f:function(){window.open('https://github.com/Rutwiksai')}},
+  {n:'Call 610-340-8091',k:'☎',f:function(){location.href='tel:6103408091'}},
+  {n:'Go to Releases',k:'§',f:function(){go('#releases')}},
+  {n:'Go to Services',k:'§',f:function(){go('#services')}},
+  {n:'Go to Deployments',k:'§',f:function(){go('#deploys')}},
+  {n:'Go to Contact',k:'§',f:function(){go('#contact')}},
+  {n:'Back to top',k:'§',f:function(){go('#hero')}}
+];
+var sel=0,filtered=cmds.slice();
+function go(id){document.querySelector(id).scrollIntoView({behavior:'smooth'});close()}
+function render(){
+  plist.innerHTML='';
+  filtered.forEach(function(c,idx){
+    var li=document.createElement('li');
+    li.innerHTML='<span>'+c.n+'</span><span class="k">'+c.k+'</span>';
+    if(idx===sel)li.classList.add('sel');
+    li.onclick=function(){c.f();close()};
+    plist.appendChild(li);
+  });
+}
+function open(){pal.classList.add('open');pin.value='';filtered=cmds.slice();sel=0;render();pin.focus()}
+function close(){pal.classList.remove('open')}
+document.getElementById('pal-btn').onclick=open;
+addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();pal.classList.contains('open')?close():open()}
+  else if(e.key==='/'&&!pal.classList.contains('open')&&document.activeElement.tagName!=='INPUT'){e.preventDefault();open()}
+  else if(e.key==='Escape')close();
+  else if(pal.classList.contains('open')){
+    if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,filtered.length-1);render()}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);render()}
+    else if(e.key==='Enter'&&filtered[sel]){filtered[sel].f();close()}
+  }
+});
+pin.addEventListener('input',function(){
+  var q=pin.value.toLowerCase();
+  filtered=cmds.filter(function(c){return c.n.toLowerCase().indexOf(q)>-1});
+  sel=0;render();
+});
+pal.addEventListener('click',function(e){if(e.target===pal)close()});
+})();
+</script>
+</body>
+</html>
